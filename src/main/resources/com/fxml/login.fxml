@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #1a1a1a; -fx-border-color: #e50914; -fx-border-width: 3;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinema.controller.LoginController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+    <children>
+        <Label text="Cinema Ticket System" textFill="#e50914">
+            <font>
+                <Font name="System Bold" size="28.0" />
+            </font>
+        </Label>
+        <Label text="Login" textFill="WHITE">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <TextField fx:id="usernameField" promptText="Username" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #aaa; -fx-background-radius: 5;" />
+        <PasswordField fx:id="passwordField" promptText="Password" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-prompt-text-fill: #aaa; -fx-background-radius: 5;" />
+        <Button fx:id="loginButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleLogin" style="-fx-background-color: #e50914; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Login" />
+        <Button fx:id="goToRegisterButton" onAction="#handleGoToRegister" style="-fx-text-fill: #aaa; -fx-background-color: transparent;" text="Create an account" underline="true" />
+        <Label fx:id="statusLabel" textFill="#ff4444" wrapText="true" />
+    </children>
+</VBox>

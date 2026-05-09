@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="420.0" prefWidth="620.0" style="-fx-background-color: #121212;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinema.controller.ProfileController">
+    <top>
+        <VBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #1a1a1a; -fx-padding: 18;">
+            <children>
+                <Label text="Customer Profile" textFill="#e50914">
+                    <font>
+                        <Font name="System Bold" size="22.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="CENTER_LEFT" spacing="18.0" style="-fx-padding: 32;">
+            <children>
+                <Label fx:id="usernameLabel" text="Username:" textFill="WHITE" />
+                <Label fx:id="emailLabel" text="Email:" textFill="WHITE" />
+                <Label fx:id="membershipLabel" text="Membership:" textFill="WHITE" />
+                <Label fx:id="walletLabel" text="Wallet:" textFill="#4caf50">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <Button onAction="#handleBack" style="-fx-background-color: #555; -fx-text-fill: white;" text="Back to Dashboard" />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

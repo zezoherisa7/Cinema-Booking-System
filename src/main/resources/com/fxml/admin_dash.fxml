@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="550.0" prefWidth="800.0" style="-fx-background-color: #121212;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinema.controller.AdminDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #1a1a1a; -fx-padding: 15;">
+            <children>
+                <Label text="Admin Dashboard" textFill="#e50914">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Role: Admin" textFill="#aaa" />
+                <Button onAction="#handleLogout" style="-fx-background-color: #e50914; -fx-text-fill: white;" text="Logout" />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <HBox spacing="15.0" style="-fx-padding: 20;">
+            <children>
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label text="Current Shows" textFill="WHITE">
+                            <font>
+                                <Font size="16.0" />
+                            </font>
+                        </Label>
+                        <TableView fx:id="adminShowsTable" VBox.vgrow="ALWAYS" style="-fx-background-color: #1e1e1e;">
+                            <columns>
+                                <TableColumn fx:id="adminTitleCol" prefWidth="180.0" text="Movie" />
+                                <TableColumn fx:id="adminTimeCol" prefWidth="120.0" text="Time" />
+                                <TableColumn fx:id="adminPriceCol" prefWidth="100.0" text="Price" />
+                            </columns>
+                        </TableView>
+                        <Button maxWidth="Infinity" onAction="#handleDeleteShow" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Delete Selected Show" />
+                    </children>
+                </VBox>
+                <VBox prefWidth="280.0" spacing="12.0" style="-fx-background-color: #1a1a1a; -fx-padding: 15; -fx-background-radius: 5;">
+                    <children>
+                        <Label text="Manage Shows" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+                        <Separator style="-fx-background-color: #333;" />
+                        <TextField fx:id="movieTitleInput" promptText="Movie title" style="-fx-background-color: #333; -fx-text-fill: white;" />
+                        <TextField fx:id="movieTimeInput" promptText="Time, e.g. 09:00 PM" style="-fx-background-color: #333; -fx-text-fill: white;" />
+                        <TextField fx:id="moviePriceInput" promptText="Ticket price" style="-fx-background-color: #333; -fx-text-fill: white;" />
+                        <Button maxWidth="Infinity" onAction="#handleAddNewShow" style="-fx-background-color: #5cb85c; -fx-text-fill: white; -fx-font-weight: bold;" text="Add Show" />
+                        <Separator style="-fx-background-color: #333;" />
+                        <Label text="Update selected show" textFill="#aaa" />
+                        <TextField fx:id="updatePriceInput" promptText="New price" style="-fx-background-color: #333; -fx-text-fill: white;" />
+                        <Button maxWidth="Infinity" onAction="#handleUpdatePrice" style="-fx-background-color: #f0ad4e; -fx-text-fill: white;" text="Update Price" />
+                        <Separator style="-fx-background-color: #333;" />
+                        <Label text="Customer Bookings" textFill="#aaa" />
+                        <ListView fx:id="bookingsListView" prefHeight="120.0" style="-fx-background-color: #1e1e1e; -fx-control-inner-background: #1e1e1e;" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </center>
+</BorderPane>

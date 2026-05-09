@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="500.0" prefWidth="750.0" style="-fx-background-color: #121212;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinema.controller.BookingHistoryController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #1a1a1a; -fx-padding: 15;">
+            <children>
+                <Label text="Booking History" textFill="#e50914">
+                    <font>
+                        <Font name="System Bold" size="20.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15.0" style="-fx-padding: 20;">
+            <children>
+                <Label text="Your bookings" textFill="WHITE">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+                <TableView fx:id="historyTable" VBox.vgrow="ALWAYS" style="-fx-background-color: #1e1e1e;">
+                    <columns>
+                        <TableColumn fx:id="bookingIdCol" prefWidth="90.0" text="ID" />
+                        <TableColumn fx:id="movieTitleCol" prefWidth="240.0" text="Movie" />
+                        <TableColumn fx:id="seatCol" prefWidth="100.0" text="Seat" />
+                        <TableColumn fx:id="priceCol" prefWidth="120.0" text="Price" />
+                        <TableColumn fx:id="statusCol" prefWidth="120.0" text="Status" />
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                    <children>
+                        <Button onAction="#handleCancelTicket" style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" text="Cancel Selected" />
+                        <Button onAction="#handlePrintTicket" style="-fx-background-color: #008cba; -fx-text-fill: white;" text="View Ticket" />
+                        <Button onAction="#handleBackToDashboard" style="-fx-background-color: #555; -fx-text-fill: white;" text="Back" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
